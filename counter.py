@@ -1,9 +1,3 @@
-"""Camera frame (sent by the browser) -> pose model (OpenVINO) -> compression counter.
-
-The model finds body keypoints on-device via Intel OpenVINO (NPU / GPU / CPU).
-CompressionCounter turns shoulder/torso vertical motion into compressions and rate.
-Also returns normalized keypoints so the browser can render a live pose skeleton.
-"""
 import os
 import sys
 import time
@@ -15,17 +9,11 @@ LEFT_ELBOW, RIGHT_ELBOW, LEFT_WRIST, RIGHT_WRIST = 7, 8, 9, 10
 
 
 class CompressionCounter:
-    """Counts one compression each time shoulders/upper-torso push down, then recoil up.
-
-    Vertical position is normalized by shoulder width (scale), so distance from the
-    camera affects sensitivity less. Includes gentle baseline drift adaptation so
-    shifting posture never locks the state machine.
-    """
-
+    
     def __init__(self, thr=0.028, smooth=0.55, min_dt=0.24):
         self.thr, self.a, self.min_dt = thr, smooth, min_dt
         self.v = None
-        self.state = "top"  # top = waiting for downward push, bottom = waiting for recoil
+        self.state = "top"  
         self.ref = None
         self.count = 0
         self.times = []
@@ -37,10 +25,10 @@ class CompressionCounter:
         v = self.v
         if self.ref is None:
             self.ref = v
-        # Gentle drift toward current position so slow posture shifts don't stall counting
+     
         self.ref += (v - self.ref) * 0.018
         if self.state == "top":
-            if v > self.ref + self.thr:  # image y grows downward
+            if v > self.ref + self.thr: 
                 self.state, self.ref = "bottom", v
             else:
                 self.ref = min(self.ref, v)
@@ -57,7 +45,7 @@ class CompressionCounter:
         return False
 
     def rate(self, now, window=8):
-        """Compressions per minute from recent compressions; 0 if paused > 2.2 s."""
+        
         if len(self.times) < 2 or now - self.times[-1] > 2.2:
             return 0
         r = self.times[-window:]
@@ -66,7 +54,6 @@ class CompressionCounter:
 
 
 def pick_devices():
-    """OpenVINO devices in order of preference: NPU, then Intel GPU, then CPU."""
     from openvino import Core
     found = Core().available_devices
     return [d for d in ("NPU", "GPU") if d in found] + ["CPU"]
@@ -107,8 +94,7 @@ def _setup():
 
 
 class Pose:
-    """One per connection. process(jpeg_bytes) -> dict for the game. Nothing is saved."""
-
+    
     def __init__(self):
         if not _CACHE:
             _CACHE["m"] = _setup()
@@ -131,7 +117,6 @@ class Pose:
                 best = int(res.boxes.conf.argmax())
                 xy = res.keypoints.xy[best].cpu().numpy()
                 cf = res.keypoints.conf[best].cpu().numpy() if res.keypoints.conf is not None else [1.0] * 17
-                # Normalized upper-body keypoints (0..10) for live skeleton overlay
                 for idx in range(min(11, len(xy))):
                     if cf[idx] > 0.25:
                         kps.append([round(float(xy[idx][0]) / fw, 3), round(float(xy[idx][1]) / fh, 3)])
@@ -148,12 +133,10 @@ class Pose:
                         visible = True
                         self.counter.update(y, self.ema_width, now)
                 elif (ls_ok or rs_ok) and self.ema_width and self.ema_width > 8:
-                    # Single visible shoulder fallback when leaning forward over a pillow
                     y = float(xy[LEFT_SHOULDER][1] if ls_ok else xy[RIGHT_SHOULDER][1])
                     visible = True
                     self.counter.update(y, self.ema_width, now)
                 elif cf[NOSE] > 0.35 and self.ema_width and self.ema_width > 8:
-                    # Nose vertical tracking fallback if arms occlude shoulders
                     visible = True
                     self.counter.update(float(xy[NOSE][1]), self.ema_width, now)
         return {
