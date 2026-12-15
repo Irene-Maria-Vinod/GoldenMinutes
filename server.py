@@ -1,8 +1,4 @@
-"""Serves the game and processes webcam frames sent by the browser.
-The browser asks for camera permission, grabs small frames and sends them here over
-localhost. Frames are never saved or sent anywhere else.
-Run:  uvicorn server:app --host 127.0.0.1 --port 8000
-"""
+
 import asyncio
 from pathlib import Path
 
@@ -16,7 +12,7 @@ print("Golden Minutes server v16 started")
 
 
 @app.middleware("http")
-async def no_cache(request, call_next):  # stop the browser showing old copies of the game files
+async def no_cache(request, call_next): 
     r = await call_next(request)
     r.headers["Cache-Control"] = "no-store"
     return r
