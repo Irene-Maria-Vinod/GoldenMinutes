@@ -1,0 +1,5 @@
+ultralytics[export-openvino]
+openvino
+opencv-python
+fastapi
+uvicorn[standard]

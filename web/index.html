@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golden Minutes</title>
+<link rel="stylesheet" href="style.css?v=16">
+</head>
+<body>
+<div id="view">
+  <div id="gl"></div>
+  <div id="areabanner" hidden></div>
+  <div id="jumpscare" hidden></div>
+  <div id="hud" hidden>
+    <div id="tl">
+      <div id="chip">
+        <div class="chip-row"><b id="lvname"></b><span id="hudcoins" class="coin-pill">0 coins</span></div>
+        <div class="chip-row"><span id="floorpill" class="floor-pill">Ground</span><span id="rankpill" class="small"></span></div>
+        <span id="alert"></span>
+        <span id="calm">Explore streets, stairs, buses &amp; metro coaches.</span>
+      </div>
+      <div id="goal">
+        <div class="goal-head"><small>OBJECTIVE</small><small id="stepprog"></small></div>
+        <p id="prompt"></p>
+        <div id="bar" hidden><i></i></div>
+        <div id="btpips" hidden></div>
+        <div id="rhythm" hidden>
+          <div class="rtrack"><div class="rzone" id="rzone"></div><div class="rneedle" id="rneedle"></div></div>
+          <span id="rlabel">Target: 100-120 / min</span>
+        </div>
+        <p id="keys"></p>
+      </div>
+    </div>
+    <div id="crowd"></div>
+    <div id="tr">
+      <div id="timer"></div>
+      <canvas id="ecg" width="196" height="44" hidden></canvas>
+      <div id="health" hidden><i></i></div>
+      <div id="cambox">
+        <video id="cam" muted playsinline></video>
+        <canvas id="camov" width="190" height="142"></canvas>
+      </div>
+    </div>
+    <div id="dock">
+      <p id="near"></p>
+      <div id="actbar"></div>
+    </div>
+    <div id="bl">
+      <canvas id="mini" width="240" height="140"></canvas>
+      <div class="mini-leg"><span><i class="dot-you"></i>You</span><span><i class="dot-stair"></i>Stairs</span><span><i class="dot-door"></i>Rooms</span><span><i class="dot-kit"></i>Kit</span><span><i class="dot-case"></i>Help</span></div>
+    </div>
+    <div id="br">
+      <details id="help"><summary>Controls</summary>
+        <ul>
+          <li><b>Walk</b> WASD / Arrows &nbsp;|&nbsp; <b>Sprint</b> Shift</li>
+          <li><b>Camera</b> drag mouse, wheel zoom, R reset</li>
+          <li><b>View</b> F (1st / 3rd person)</li>
+          <li><b>Interact</b> E &nbsp;|&nbsp; <b>Drop</b> Q &nbsp;|&nbsp; <b>Call</b> C</li>
+          <li><b>Crowd</b> V &nbsp;|&nbsp; <b>Hold / Back / Thrust</b> H / B / T</li>
+          <li><b>Pause</b> P / Esc</li>
+        </ul>
+      </details>
+      <div id="dbg"></div>
+    </div>
+  </div>
+  <div id="toast"></div>
+  <section id="screen"></section>
+</div>
+<script src="vendor/three.min.js?v=12"></script>
+<script src="levels.js?v=16"></script>
+<script src="actions.js?v=16"></script>
+<script src="world.js?v=16"></script>
+<script src="game.js?v=16"></script>
+</body>
+</html>
